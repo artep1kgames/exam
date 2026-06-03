@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Админ — заявка #{{ obj.id }}{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h1 class="h5 m-0">Заявка #{{ obj.id }}</h1>
+            <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal:admin_requests' %}">Назад</a>
+          </div>
+
+          <dl class="row small">
+            <dt class="col-sm-4 text-muted">Пользователь</dt>
+            <dd class="col-sm-8">{{ obj.user.username }}</dd>
+            <dt class="col-sm-4 text-muted">Адрес</dt>
+            <dd class="col-sm-8">{{ obj.address }}</dd>
+            <dt class="col-sm-4 text-muted">Услуга</dt>
+            <dd class="col-sm-8">
+              {{ obj.get_service_type_display }}
+              {% if obj.service_type == "other" and obj.other_service_text %}
+                <div class="text-muted">{{ obj.other_service_text }}</div>
+              {% endif %}
+            </dd>
+            <dt class="col-sm-4 text-muted">Желаемая дата/время</dt>
+            <dd class="col-sm-8">{{ obj.desired_datetime|date:"d.m.Y H:i" }}</dd>
+            <dt class="col-sm-4 text-muted">Оплата</dt>
+            <dd class="col-sm-8">{{ obj.get_payment_type_display }}</dd>
+          </dl>
+
+          <form method="post">
+            {% csrf_token %}
+            {% include "portal/_form.html" with form=form %}
+            <button class="btn btn-primary w-100" type="submit">Сохранить</button>
+          </form>
+          <p class="text-muted small mt-3 mb-0">
+            При статусе «Отменено» причина обязательна.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

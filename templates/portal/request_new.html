@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Новая заявка{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h1 class="h5 m-0">Новая заявка</h1>
+            <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal:requests_list' %}">Назад</a>
+          </div>
+
+          <form method="post">
+            {% csrf_token %}
+            {% include "portal/_form.html" with form=form %}
+            <button class="btn btn-primary w-100" type="submit">Создать заявку</button>
+          </form>
+        </div>
+      </div>
+      <p class="text-muted small mt-3 mb-0">
+        Подсказка: телефон в формате <code>+7(999)-123-45-67</code>.
+      </p>
+    </div>
+  </div>
+{% endblock %}

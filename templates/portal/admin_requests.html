@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Админ — заявки{% endblock %}
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h5 m-0">Админ: все заявки</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'portal:requests_list' %}">К заявкам пользователя</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      {% if items %}
+        <div class="table-responsive">
+          <table class="table table-striped align-middle mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Пользователь</th>
+                <th>Создано</th>
+                <th>Адрес</th>
+                <th>Услуга</th>
+                <th>Дата/время</th>
+                <th>Статус</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in items %}
+                <tr>
+                  <td>{{ r.id }}</td>
+                  <td>{{ r.user.username }}</td>
+                  <td>{{ r.created_at|date:"d.m.Y H:i" }}</td>
+                  <td>{{ r.address }}</td>
+                  <td>{{ r.get_service_type_display }}</td>
+                  <td>{{ r.desired_datetime|date:"d.m.Y H:i" }}</td>
+                  <td>
+                    {{ r.get_status_display }}
+                    {% if r.status == "cancelled" and r.cancel_reason %}
+                      <div class="text-muted small">Причина: {{ r.cancel_reason }}</div>
+                    {% endif %}
+                  </td>
+                  <td class="text-end">
+                    <a class="btn btn-sm btn-primary" href="{% url 'portal:admin_request_edit' r.id %}">Изменить</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">Заявок пока нет.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

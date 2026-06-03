@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h4 mb-3">Портал клининговых услуг «Мой Не Сам»</h1>
+          <p class="text-muted mb-4">
+            Зарегистрируйтесь или войдите, чтобы создать заявку и просмотреть историю.
+          </p>
+          <div class="d-flex gap-2">
+            <a class="btn btn-primary" href="{% url 'portal:login' %}">Войти</a>
+            <a class="btn btn-outline-primary" href="{% url 'portal:register' %}">Регистрация</a>
+          </div>
+          <hr class="my-4" />
+          <p class="small text-muted mb-0">
+            Администратор: логин <code>adminka</code>, пароль <code>password</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
